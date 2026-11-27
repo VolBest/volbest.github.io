@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="VolBest — твой канал. Лучший контент. Стримы, Discord-сервер, магазин и правила.">
 <meta name="theme-color" content="#0a0a0e">
-<meta property="og:title" content="VolBest">
-<meta property="og:description" content="Твой канал. Лучший контент.">
-<meta property="og:type" content="website">
 <title>VolBest</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-    /* Подключаем шрифт Caveat для заголовка и Segoe UI для всего остального */
-    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+    /* Подключаем Pacifico для заголовка (как вы просили) */
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 
     * {
         margin: 0;
@@ -62,11 +59,6 @@
         transform: translateY(-2px);
         filter: brightness(1.35);
         box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
-    }
-
-    .btn:focus-visible {
-        outline: 3px solid #8b5cf6;
-        outline-offset: 3px;
     }
 
     /* Главная — выделенная, по центру, большая */
@@ -136,26 +128,24 @@
         padding: 120px 20px 80px;
     }
 
-    /* ШРИФТ CAVEAT */
+    /* ВАШ СТАРЫЙ ШРИФТ И СТИЛЬ (Pacifico + отражение) */
     .hero h1 {
         display: inline-block;
-        font-family: 'Caveat', cursive, sans-serif;
-        font-size: 120px;
-        font-weight: 700;
+        font-family: 'Pacifico', cursive, sans-serif;
+        font-size: 84px;
+        font-weight: 400;
         letter-spacing: 2px;
         color: #fff;
         text-shadow: 0 0 30px rgba(124, 58, 237, 0.55);
-        line-height: 1;
+        -webkit-box-reflect: below -8px linear-gradient(transparent 45%, rgba(255, 255, 255, 0.22));
     }
 
-    /* ЦВЕТ И СВЕЧЕНИЕ ДЛЯ СЛОВА BEST */
     .hero h1 span {
-        color: #8b5cf6;
-        text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+        color: #7c3aed;
     }
 
     .hero p {
-        margin-top: 40px;
+        margin-top: 60px;
         font-size: 20px;
         opacity: 0.85;
         letter-spacing: 3px;
@@ -235,10 +225,6 @@
         border-radius: 6px;
     }
     .modal-close:hover { opacity: 1; }
-    .modal-close:focus-visible {
-        outline: 2px solid #8b5cf6;
-        outline-offset: 2px;
-    }
 
     /* Карточка товара */
     .product {
@@ -345,25 +331,7 @@
 
     .rule-text { font-size: 15px; line-height: 1.55; opacity: 0.9; padding-top: 3px; }
 
-    /* noscript */
-    .noscript-msg {
-        background: #b91c1c;
-        color: #fff;
-        text-align: center;
-        padding: 12px;
-        font-weight: 600;
-    }
-
-    /* Уважение к настройкам пользователя */
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-            scroll-behavior: auto !important;
-        }
-    }
-
+    /* Мобильная адаптация */
     @media (max-width: 900px) {
         .header {
             flex-direction: column;
@@ -375,14 +343,14 @@
             flex-wrap: wrap;
             justify-content: center;
         }
-        .hero h1 { font-size: 80px; }
-        .hero p { margin-top: 30px; }
+        .hero h1 { font-size: 54px; }
+        .hero p { margin-top: 45px; }
         .btn-main { font-size: 22px; padding: 14px 38px; }
         .product { flex-direction: column; text-align: center; }
     }
 
     @media (max-width: 480px) {
-        .hero h1 { font-size: 60px; }
+        .hero h1 { font-size: 40px; }
         .hero p { font-size: 16px; letter-spacing: 2px; }
         .btn-side { font-size: 16px; padding: 9px 20px; }
         .modal { padding: 22px; }
@@ -391,12 +359,6 @@
 </style>
 </head>
 <body>
-
-<noscript>
-    <div class="noscript-msg">
-        Для работы магазина и правил включите JavaScript в браузере.
-    </div>
-</noscript>
 
 <header class="header">
     <nav class="left-nav" aria-label="Разделы магазина и правил">
