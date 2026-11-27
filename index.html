@@ -95,32 +95,33 @@
     .left-nav { position: absolute; left: 40px; display: flex; gap: 16px; }
     .right-nav { position: absolute; right: 40px; display: flex; gap: 16px; }
 
-    /* Контент */
     .hero {
         text-align: center;
         padding: 120px 20px 80px;
     }
 
+    /* ЗАДАЕМ ШРИФТ CAVEAT ДЛЯ ЗАГОЛОВКА */
     .hero h1 {
         display: inline-block;
-        font-family: 'Pacifico', cursive;
-        font-size: 84px;
-        font-weight: 400;
+        font-family: 'Caveat', cursive, sans-serif;
+        font-size: 120px; /* Увеличили размер, так как Caveat визуально меньше */
+        font-weight: 700;
         letter-spacing: 2px;
         color: #fff;
         text-shadow: 0 0 30px rgba(124, 58, 237, 0.55);
-        /* Зеркальное отражение (невычурное) */
-        -webkit-box-reflect: below -8px linear-gradient(transparent 45%, rgba(255, 255, 255, 0.22));
+        line-height: 1;
     }
 
+    /* ЦВЕТ И СВЕЧЕНИЕ ДЛЯ СЛОВА BEST */
     .hero h1 span {
-        color: #7c3aed;
-        font-family: 'Pacifico', cursive;
-        font-weight: 400;
+        color: #8b5cf6;
+        font-family: 'Caveat', cursive, sans-serif;
+        font-weight: 700;
+        text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
     }
 
     .hero p {
-        margin-top: 60px;
+        margin-top: 40px;
         font-size: 20px;
         opacity: 0.85;
         letter-spacing: 3px;
