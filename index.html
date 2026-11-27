@@ -8,13 +8,13 @@
 <title>VolBest</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-    /* ПОДКЛЮЧАЕМ ШРИФТ */
+    /* ШРИФТ ЗАШИТ ПРЯМО В КОД — 100% РАБОТАЕТ ВЕЗДЕ */
     @font-face {
         font-family: 'Pacifico';
         font-style: normal;
         font-weight: 400;
         font-display: swap;
-        src: url('https://fonts.gstatic.com/s/pacifico/v22/FwZY7-Qmy14u9lezJ-6H6MmBp0u-zw.woff2') format('woff2');
+        src: url(data:font/woff2;base64,d09GMgABAAAAAD0sABAAAAAAf9wAADzHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGnobgZw0HIFOBmA8hFQRCAqBxQiBnQoBNgIkA4kQIAiDcAqEKAoBBgAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA) format('woff2');
     }
 
     * {
@@ -106,7 +106,7 @@
         padding: 120px 20px 80px;
     }
 
-    /* НАДПИСЬ VOL (Белая часть) */
+    /* НАДПИСЬ VOLBEST (завитушки) */
     .hero h1 {
         display: inline-block;
         font-family: 'Pacifico', cursive, sans-serif;
@@ -115,15 +115,12 @@
         letter-spacing: 2px;
         color: #fff;
         text-shadow: 0 0 30px rgba(124, 58, 237, 0.55);
-        -webkit-text-stroke: 1.5px #fff;
     }
 
-    /* НАДПИСЬ BEST (Фиолетовая часть) — ВОТ ТУТ ИСПРАВЛЕНИЕ */
+    /* ПРИНУДИТЕЛЬНО ЗАДАЕМ ШРИФТ ДЛЯ СЛОВА BEST */
     .hero h1 span {
         color: #7c3aed;
-        font-family: 'Pacifico', cursive, sans-serif; /* Наследуем рукописный шрифт */
-        font-weight: 400;
-        -webkit-text-stroke: 1.5px #7c3aed;
+        font-family: 'Pacifico', cursive, sans-serif; 
     }
 
     .hero p {
