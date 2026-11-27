@@ -8,13 +8,13 @@
 <title>VolBest</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-    /* ПОДКЛЮЧАЕМ ЛОКАЛЬНЫЙ ШРИФТ (НЕ ЗАВИСИТ ОТ ИНТЕРНЕТА И БЛОКИРОВЩИКОВ) */
+    /* ПОДКЛЮЧАЕМ ШРИФТ */
     @font-face {
         font-family: 'Pacifico';
         font-style: normal;
         font-weight: 400;
         font-display: swap;
-                src: url('https://fonts.gstatic.com/s/pacifico/v22/FwZY7-Qmy14u9lezJ-6H6MmBp0u-zw.woff2') format('woff2');
+        src: url('https://fonts.gstatic.com/s/pacifico/v22/FwZY7-Qmy14u9lezJ-6H6MmBp0u-zw.woff2') format('woff2');
     }
 
     * {
@@ -67,7 +67,6 @@
         box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
     }
 
-    /* Главная — выделенная, по центру, большая */
     .btn-main {
         font-size: 26px;
         font-weight: 700;
@@ -81,60 +80,33 @@
         box-shadow: 0 0 20px rgba(139, 92, 246, 0.55);
     }
 
-    /* Кнопки сбоку — меньше шрифт */
     .btn-side {
         font-size: 18px;
         font-weight: 600;
         padding: 10px 26px;
     }
 
-    /* Цветные зоны кнопок */
-    .btn-buy {
-        border-color: rgba(46, 204, 113, 0.65);
-        background: rgba(46, 204, 113, 0.22);
-    }
+    .btn-buy { border-color: rgba(46, 204, 113, 0.65); background: rgba(46, 204, 113, 0.22); }
     .btn-buy:hover { box-shadow: 0 0 18px rgba(46, 204, 113, 0.5); }
 
-    .btn-rules {
-        border-color: rgba(52, 152, 219, 0.65);
-        background: rgba(52, 152, 219, 0.22);
-    }
+    .btn-rules { border-color: rgba(52, 152, 219, 0.65); background: rgba(52, 152, 219, 0.22); }
     .btn-rules:hover { box-shadow: 0 0 18px rgba(52, 152, 219, 0.5); }
 
-    .btn-twitch {
-        border-color: rgba(145, 70, 255, 0.65);
-        background: rgba(145, 70, 255, 0.22);
-    }
+    .btn-twitch { border-color: rgba(145, 70, 255, 0.65); background: rgba(145, 70, 255, 0.22); }
     .btn-twitch:hover { box-shadow: 0 0 18px rgba(145, 70, 255, 0.5); }
 
-    .btn-discord {
-        border-color: rgba(88, 101, 242, 0.65);
-        background: rgba(88, 101, 242, 0.22);
-    }
+    .btn-discord { border-color: rgba(88, 101, 242, 0.65); background: rgba(88, 101, 242, 0.22); }
     .btn-discord:hover { box-shadow: 0 0 18px rgba(88, 101, 242, 0.5); }
 
-    /* Навигация слева и справа */
-    .left-nav {
-        position: absolute;
-        left: 40px;
-        display: flex;
-        gap: 16px;
-    }
+    .left-nav { position: absolute; left: 40px; display: flex; gap: 16px; }
+    .right-nav { position: absolute; right: 40px; display: flex; gap: 16px; }
 
-    .right-nav {
-        position: absolute;
-        right: 40px;
-        display: flex;
-        gap: 16px;
-    }
-
-    /* Контент */
     .hero {
         text-align: center;
         padding: 120px 20px 80px;
     }
 
-    /* НАДПИСЬ VOLBEST (шрифт Pacifico, без зеркала) */
+    /* НАДПИСЬ VOL (Белая часть) */
     .hero h1 {
         display: inline-block;
         font-family: 'Pacifico', cursive, sans-serif;
@@ -143,10 +115,15 @@
         letter-spacing: 2px;
         color: #fff;
         text-shadow: 0 0 30px rgba(124, 58, 237, 0.55);
+        -webkit-text-stroke: 1.5px #fff;
     }
 
+    /* НАДПИСЬ BEST (Фиолетовая часть) — ВОТ ТУТ ИСПРАВЛЕНИЕ */
     .hero h1 span {
         color: #7c3aed;
+        font-family: 'Pacifico', cursive, sans-serif; /* Наследуем рукописный шрифт */
+        font-weight: 400;
+        -webkit-text-stroke: 1.5px #7c3aed;
     }
 
     .hero p {
@@ -211,82 +188,35 @@
         margin-bottom: 25px;
     }
 
-    .modal-title {
-        font-size: 26px;
-        font-weight: 700;
-        letter-spacing: 2px;
-    }
+    .modal-title { font-size: 26px; font-weight: 700; letter-spacing: 2px; }
 
     .modal-close {
-        background: none;
-        border: none;
-        color: #fff;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0.6;
-        transition: opacity 0.2s;
-        line-height: 1;
-        padding: 4px 8px;
-        border-radius: 6px;
+        background: none; border: none; color: #fff; font-size: 28px;
+        cursor: pointer; opacity: 0.6; transition: opacity 0.2s;
+        line-height: 1; padding: 4px 8px; border-radius: 6px;
     }
     .modal-close:hover { opacity: 1; }
 
-    /* Карточка товара */
     .product {
-        display: flex;
-        align-items: center;
-        gap: 20px;
+        display: flex; align-items: center; gap: 20px;
         border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
-        padding: 20px;
-        margin-bottom: 16px;
-        background: rgba(255, 255, 255, 0.03);
-        transition: all 0.2s ease;
+        border-radius: 12px; padding: 20px; margin-bottom: 16px;
+        background: rgba(255, 255, 255, 0.03); transition: all 0.2s ease;
     }
 
-    .product:hover {
-        border-color: rgba(139, 92, 246, 0.6);
-        background: rgba(139, 92, 246, 0.08);
-    }
+    .product:hover { border-color: rgba(139, 92, 246, 0.6); background: rgba(139, 92, 246, 0.08); }
 
-    .product-icon {
-        font-size: 40px;
-        flex-shrink: 0;
-    }
-
+    .product-icon { font-size: 40px; flex-shrink: 0; }
     .product-info { flex: 1; }
-
-    .product-name {
-        font-size: 19px;
-        font-weight: 700;
-        margin-bottom: 6px;
-    }
-
-    .product-desc {
-        font-size: 14px;
-        opacity: 0.75;
-        line-height: 1.5;
-    }
-
-    .product-price {
-        font-size: 18px;
-        font-weight: 700;
-        color: #2ecc71;
-        margin: 10px 0;
-    }
+    .product-name { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .product-desc { font-size: 14px; opacity: 0.75; line-height: 1.5; }
+    .product-price { font-size: 18px; font-weight: 700; color: #2ecc71; margin: 10px 0; }
 
     .product-buy {
-        display: inline-block;
-        padding: 9px 24px;
-        font-size: 15px;
-        font-weight: 600;
-        color: #fff;
-        text-decoration: none;
-        border: 2px solid rgba(46, 204, 113, 0.7);
-        border-radius: 8px;
-        background: rgba(46, 204, 113, 0.2);
-        transition: all 0.2s ease;
-        flex-shrink: 0;
+        display: inline-block; padding: 9px 24px; font-size: 15px; font-weight: 600;
+        color: #fff; text-decoration: none; border: 2px solid rgba(46, 204, 113, 0.7);
+        border-radius: 8px; background: rgba(46, 204, 113, 0.2);
+        transition: all 0.2s ease; flex-shrink: 0;
     }
 
     .product-buy:hover {
@@ -295,59 +225,28 @@
         transform: translateY(-2px);
     }
 
-    .modal-note {
-        margin-top: 20px;
-        font-size: 13px;
-        opacity: 0.55;
-        text-align: center;
-    }
+    .modal-note { margin-top: 20px; font-size: 13px; opacity: 0.55; text-align: center; }
 
-    /* ========== ПРАВИЛА ========== */
-    .modal.rules-modal {
-        border-color: rgba(52, 152, 219, 0.5);
-        box-shadow: 0 0 50px rgba(52, 152, 219, 0.30);
-    }
+    .modal.rules-modal { border-color: rgba(52, 152, 219, 0.5); box-shadow: 0 0 50px rgba(52, 152, 219, 0.30); }
 
     .rule-item {
-        display: flex;
-        gap: 14px;
-        align-items: flex-start;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
-        padding: 16px 20px;
-        margin-bottom: 12px;
-        background: rgba(255, 255, 255, 0.03);
+        display: flex; gap: 14px; align-items: flex-start;
+        border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
+        padding: 16px 20px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.03);
     }
 
     .rule-num {
-        flex-shrink: 0;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        border: 2px solid rgba(52, 152, 219, 0.7);
-        background: rgba(52, 152, 219, 0.2);
-        color: #fff;
-        font-weight: 700;
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+        border: 2px solid rgba(52, 152, 219, 0.7); background: rgba(52, 152, 219, 0.2);
+        color: #fff; font-weight: 700; font-size: 14px;
+        display: flex; align-items: center; justify-content: center;
     }
 
     .rule-text { font-size: 15px; line-height: 1.55; opacity: 0.9; padding-top: 3px; }
 
-    /* Мобильная адаптация */
     @media (max-width: 900px) {
-        .header {
-            flex-direction: column;
-            gap: 18px;
-            padding: 25px 20px;
-        }
-        .left-nav, .right-nav {
-            position: static;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
+        .header { flex-direction: column; gap: 18px; padding: 25px 20px; }
+        .left-nav, .right-nav { position: static; flex-wrap: wrap; justify-content: center; }
         .hero h1 { font-size: 54px; }
         .hero p { margin-top: 45px; }
         .btn-main { font-size: 22px; padding: 14px 38px; }
