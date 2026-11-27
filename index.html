@@ -8,8 +8,14 @@
 <title>VolBest</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-    /* Шрифт Pacifico */
-    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+    /* ПОДКЛЮЧАЕМ ЛОКАЛЬНЫЙ ШРИФТ (НЕ ЗАВИСИТ ОТ ИНТЕРНЕТА И БЛОКИРОВЩИКОВ) */
+    @font-face {
+        font-family: 'Pacifico';
+        src: url('pacifico.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
 
     * {
         margin: 0;
@@ -380,16 +386,12 @@
 <footer class="footer">© 2019 VolBest. Все права защищены.</footer>
 
 <!-- ========== МАГАЗИН ========== -->
-<div class="modal-overlay" id="shopModal"
-     role="dialog" aria-modal="true" aria-labelledby="shopTitle"
-     onclick="closeShopOnBackdrop(event)">
+<div class="modal-overlay" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopTitle" onclick="closeShopOnBackdrop(event)">
     <div class="modal">
         <div class="modal-header">
             <div class="modal-title" id="shopTitle">🛒 Магазин VolBest</div>
             <button type="button" class="modal-close" onclick="closeShop()" aria-label="Закрыть магазин">✕</button>
         </div>
-
-        <!-- Товар 1 -->
         <div class="product">
             <div class="product-icon" aria-hidden="true">🤖</div>
             <div class="product-info">
@@ -402,65 +404,50 @@
                 <a href="https://discord.gg/WHacktxjzh" target="_blank" rel="noopener noreferrer" class="product-buy">Купить</a>
             </div>
         </div>
-
-        <!-- Сюда добавляйте новые товары по образцу -->
-
         <div class="modal-note">Для покупки напиши в Discord-сервер — кнопка ведёт туда.</div>
     </div>
 </div>
 
 <!-- ========== ПРАВИЛА ========== -->
-<div class="modal-overlay" id="rulesModal"
-     role="dialog" aria-modal="true" aria-labelledby="rulesTitle"
-     onclick="closeRulesOnBackdrop(event)">
+<div class="modal-overlay" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" onclick="closeRulesOnBackdrop(event)">
     <div class="modal rules-modal">
         <div class="modal-header">
             <div class="modal-title" id="rulesTitle">📜 Правила</div>
             <button type="button" class="modal-close" onclick="closeRules()" aria-label="Закрыть правила">✕</button>
         </div>
-
         <div class="rule-item">
             <div class="rule-num">1</div>
             <div class="rule-text">Уважай других участников. Оскорбления, токсичность и троллинг запрещены.</div>
         </div>
-
         <div class="rule-item">
             <div class="rule-num">2</div>
             <div class="rule-text">Спам и флуд в любом виде — запрещены.</div>
         </div>
-
         <div class="rule-item">
             <div class="rule-num">3</div>
             <div class="rule-text">Реклама без разрешения администрации — запрещена.</div>
         </div>
-
         <div class="rule-item">
             <div class="rule-num">4</div>
             <div class="rule-text">За покупку товаров писать на сервер в Discord.</div>
         </div>
-
-        <!-- Сюда добавляйте новые правила по образцу -->
     </div>
 </div>
 
 <script>
     (function () {
         'use strict';
-
         var lastFocused = null;
 
         function openModal(id) {
             document.querySelectorAll('.modal-overlay.open').forEach(function (el) {
                 if (el.id !== id) el.classList.remove('open');
             });
-
             var modal = document.getElementById(id);
             if (!modal) return;
-
             lastFocused = document.activeElement;
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
-
             var closeBtn = modal.querySelector('.modal-close');
             if (closeBtn) closeBtn.focus();
         }
@@ -468,7 +455,6 @@
         function closeModal(id) {
             var modal = document.getElementById(id);
             if (!modal) return;
-
             modal.classList.remove('open');
             if (!document.querySelector('.modal-overlay.open')) {
                 document.body.style.overflow = '';
