@@ -11,7 +11,8 @@
 <title>VolBest</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+    /* Подключаем шрифт Caveat для заголовка и Segoe UI для всего остального */
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
 
     * {
         margin: 0;
@@ -135,24 +136,26 @@
         padding: 120px 20px 80px;
     }
 
+    /* ШРИФТ CAVEAT */
     .hero h1 {
         display: inline-block;
-        font-family: 'Pacifico', cursive, sans-serif;
-        font-size: 84px;
-        font-weight: 400;
+        font-family: 'Caveat', cursive, sans-serif;
+        font-size: 120px;
+        font-weight: 700;
         letter-spacing: 2px;
         color: #fff;
         text-shadow: 0 0 30px rgba(124, 58, 237, 0.55);
+        line-height: 1;
     }
 
-    /* ВОТ ЗДЕСЬ ИЗМЕНЕН ЦВЕТ И ДОБАВЛЕНО СВЕЧЕНИЕ ДЛЯ СЛОВА BEST */
+    /* ЦВЕТ И СВЕЧЕНИЕ ДЛЯ СЛОВА BEST */
     .hero h1 span {
         color: #8b5cf6;
         text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
     }
 
     .hero p {
-        margin-top: 60px;
+        margin-top: 40px;
         font-size: 20px;
         opacity: 0.85;
         letter-spacing: 3px;
@@ -372,14 +375,14 @@
             flex-wrap: wrap;
             justify-content: center;
         }
-        .hero h1 { font-size: 54px; }
-        .hero p { margin-top: 45px; }
+        .hero h1 { font-size: 80px; }
+        .hero p { margin-top: 30px; }
         .btn-main { font-size: 22px; padding: 14px 38px; }
         .product { flex-direction: column; text-align: center; }
     }
 
     @media (max-width: 480px) {
-        .hero h1 { font-size: 40px; }
+        .hero h1 { font-size: 60px; }
         .hero p { font-size: 16px; letter-spacing: 2px; }
         .btn-side { font-size: 16px; padding: 9px 20px; }
         .modal { padding: 22px; }
@@ -552,7 +555,5 @@
     })();
 </script>
 
-</body>
-</html>
 </body>
 </html>
