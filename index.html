@@ -8,7 +8,7 @@
 <title>VolBest</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-    /* Подключаем Pacifico для заголовка (как вы просили) */
+    /* Шрифт Pacifico */
     @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 
     * {
@@ -123,20 +123,15 @@
     }
 
     /* Контент */
-    .hero h1 {
-        display: inline-block;
-        font-family: 'Pacifico', cursive;
-        font-size: 84px;
-        font-weight: 400;
-        letter-spacing: 2px;
-        color: #fff;
-        text-shadow: 0 0 30px rgba(124, 58, 237, 0.55);
+    .hero {
+        text-align: center;
+        padding: 120px 20px 80px;
     }
 
-    /* ВАШ СТАРЫЙ ШРИФТ И СТИЛЬ (Pacifico + отражение) */
+    /* НАДПИСЬ VOLBEST (шрифт Pacifico, без зеркала) */
     .hero h1 {
         display: inline-block;
-        font-family: 'Pacifico', cursive;
+        font-family: 'Pacifico', cursive, sans-serif;
         font-size: 84px;
         font-weight: 400;
         letter-spacing: 2px;
@@ -455,7 +450,6 @@
         var lastFocused = null;
 
         function openModal(id) {
-            // Закрываем другую модалку, если открыта
             document.querySelectorAll('.modal-overlay.open').forEach(function (el) {
                 if (el.id !== id) el.classList.remove('open');
             });
@@ -467,7 +461,6 @@
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
 
-            // Фокус на кнопку закрытия — для доступности
             var closeBtn = modal.querySelector('.modal-close');
             if (closeBtn) closeBtn.focus();
         }
@@ -477,7 +470,6 @@
             if (!modal) return;
 
             modal.classList.remove('open');
-            // Возвращаем прокрутку, только если больше нет открытых модалок
             if (!document.querySelector('.modal-overlay.open')) {
                 document.body.style.overflow = '';
             }
@@ -487,7 +479,6 @@
             }
         }
 
-        // Публичные функции (нужны для onclick в HTML)
         window.openShop  = function () { openModal('shopModal'); };
         window.closeShop = function () { closeModal('shopModal'); };
         window.openRules = function () { openModal('rulesModal'); };
@@ -500,7 +491,6 @@
             if (e.target === document.getElementById('rulesModal')) window.closeRules();
         };
 
-        // Escape закрывает всё
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 document.querySelectorAll('.modal-overlay.open').forEach(function (el) {
@@ -510,7 +500,6 @@
             }
         });
 
-        // Клик по ссылке «Главная» плавно возвращает наверх
         document.querySelector('.btn-main').addEventListener('click', function (e) {
             var home = document.getElementById('home');
             if (home) {
