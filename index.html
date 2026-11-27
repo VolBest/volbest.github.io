@@ -3,13 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="VolBest — твой канал. Лучший контент. Стримы, Discord-сервер, магазин и правила.">
-<meta name="theme-color" content="#0a0a0e">
 <title>VolBest</title>
-<link rel="icon" type="image/png" href="favicon.png">
 <style>
-    /* ПОДКЛЮЧАЕМ НОВЫЙ ШРИФТ CAVEAT */
-    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 
     * {
         margin: 0;
@@ -18,17 +14,14 @@
         font-family: 'Segoe UI', Arial, sans-serif;
     }
 
-    html { scroll-behavior: smooth; }
-
     body {
         min-height: 100vh;
         color: #fff;
-        background-color: #0a0a0e;
         background:
             radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.14), transparent 55%),
             radial-gradient(ellipse at 15% 85%, rgba(109, 40, 217, 0.12), transparent 50%),
             linear-gradient(rgba(10, 10, 14, 0.82), rgba(10, 10, 14, 0.88)),
-            url('bg.jpg') center/cover fixed no-repeat;
+            url('https://images.unsplash.com/photo-1493780474015-ba834fd0ce2f?q=80&w=1920&auto=format&fit=crop') center/cover fixed no-repeat;
     }
 
     /* Шапка с кнопками */
@@ -38,7 +31,6 @@
         align-items: center;
         justify-content: center;
         padding: 30px 40px;
-        gap: 20px;
     }
 
     .btn {
@@ -52,7 +44,6 @@
         cursor: pointer;
         transition: all 0.25s ease;
         letter-spacing: 1px;
-        font-family: inherit;
     }
 
     .btn:hover {
@@ -61,6 +52,7 @@
         box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
     }
 
+    /* Главная — выделенная, по центру, большая */
     .btn-main {
         font-size: 26px;
         font-weight: 700;
@@ -74,54 +66,79 @@
         box-shadow: 0 0 20px rgba(139, 92, 246, 0.55);
     }
 
+    /* Кнопки сбоку — меньше шрифт */
     .btn-side {
         font-size: 18px;
         font-weight: 600;
         padding: 10px 26px;
     }
 
-    .btn-buy { border-color: rgba(46, 204, 113, 0.65); background: rgba(46, 204, 113, 0.22); }
+    /* Цветные зоны кнопок (цвет букв — по-прежнему белый) */
+    .btn-buy {
+        border-color: rgba(46, 204, 113, 0.65);
+        background: rgba(46, 204, 113, 0.22);
+    }
     .btn-buy:hover { box-shadow: 0 0 18px rgba(46, 204, 113, 0.5); }
 
-    .btn-rules { border-color: rgba(52, 152, 219, 0.65); background: rgba(52, 152, 219, 0.22); }
+    .btn-rules {
+        border-color: rgba(52, 152, 219, 0.65);
+        background: rgba(52, 152, 219, 0.22);
+    }
     .btn-rules:hover { box-shadow: 0 0 18px rgba(52, 152, 219, 0.5); }
 
-    .btn-twitch { border-color: rgba(145, 70, 255, 0.65); background: rgba(145, 70, 255, 0.22); }
+    .btn-twitch {
+        border-color: rgba(145, 70, 255, 0.65);
+        background: rgba(145, 70, 255, 0.22);
+    }
     .btn-twitch:hover { box-shadow: 0 0 18px rgba(145, 70, 255, 0.5); }
 
-    .btn-discord { border-color: rgba(88, 101, 242, 0.65); background: rgba(88, 101, 242, 0.22); }
+    .btn-discord {
+        border-color: rgba(88, 101, 242, 0.65);
+        background: rgba(88, 101, 242, 0.22);
+    }
     .btn-discord:hover { box-shadow: 0 0 18px rgba(88, 101, 242, 0.5); }
 
-    .left-nav { position: absolute; left: 40px; display: flex; gap: 16px; }
-    .right-nav { position: absolute; right: 40px; display: flex; gap: 16px; }
+    /* Кнопки слева и справа — на одинаковом расстоянии от «Главная» */
+    .left-nav {
+        position: absolute;
+        left: 40px;
+        display: flex;
+        gap: 16px;
+    }
 
+    .right-nav {
+        position: absolute;
+        right: 40px;
+        display: flex;
+        gap: 16px;
+    }
+
+    /* Контент */
     .hero {
         text-align: center;
         padding: 120px 20px 80px;
     }
 
-    /* ЗАДАЕМ ШРИФТ CAVEAT ДЛЯ ЗАГОЛОВКА */
     .hero h1 {
         display: inline-block;
-        font-family: 'Caveat', cursive, sans-serif;
-        font-size: 120px; /* Увеличили размер, так как Caveat визуально меньше */
-        font-weight: 700;
+        font-family: 'Pacifico', cursive;
+        font-size: 84px;
+        font-weight: 400;
         letter-spacing: 2px;
         color: #fff;
         text-shadow: 0 0 30px rgba(124, 58, 237, 0.55);
-        line-height: 1;
+        /* Зеркальное отражение (невычурное) */
+        -webkit-box-reflect: below -8px linear-gradient(transparent 45%, rgba(255, 255, 255, 0.22));
     }
 
-    /* ЦВЕТ И СВЕЧЕНИЕ ДЛЯ СЛОВА BEST */
     .hero h1 span {
-        color: #8b5cf6;
-        font-family: 'Caveat', cursive, sans-serif;
-        font-weight: 700;
-        text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+        color: #7c3aed;
+        font-family: 'Pacifico', cursive;
+        font-weight: 400;
     }
 
     .hero p {
-        margin-top: 40px;
+        margin-top: 60px;
         font-size: 20px;
         opacity: 0.85;
         letter-spacing: 3px;
@@ -142,7 +159,9 @@
         letter-spacing: 2px;
     }
 
-    /* ========== МОДАЛЬНЫЕ ОКНА ========== */
+    /* ========== МАГАЗИН (всплывающее окно) ========== */
+
+    /* Затемнение фона */
     .modal-overlay {
         display: none;
         position: fixed;
@@ -157,6 +176,7 @@
 
     .modal-overlay.open { display: flex; }
 
+    /* Само окно */
     .modal {
         background: rgba(18, 16, 28, 0.96);
         border: 2px solid rgba(139, 92, 246, 0.5);
@@ -182,35 +202,80 @@
         margin-bottom: 25px;
     }
 
-    .modal-title { font-size: 26px; font-weight: 700; letter-spacing: 2px; }
+    .modal-title {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
 
     .modal-close {
-        background: none; border: none; color: #fff; font-size: 28px;
-        cursor: pointer; opacity: 0.6; transition: opacity 0.2s;
-        line-height: 1; padding: 4px 8px; border-radius: 6px;
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 28px;
+        cursor: pointer;
+        opacity: 0.6;
+        transition: opacity 0.2s;
+        line-height: 1;
     }
     .modal-close:hover { opacity: 1; }
 
+    /* Карточка товара */
     .product {
-        display: flex; align-items: center; gap: 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
         border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 12px; padding: 20px; margin-bottom: 16px;
-        background: rgba(255, 255, 255, 0.03); transition: all 0.2s ease;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 16px;
+        background: rgba(255, 255, 255, 0.03);
+        transition: all 0.2s ease;
     }
 
-    .product:hover { border-color: rgba(139, 92, 246, 0.6); background: rgba(139, 92, 246, 0.08); }
+    .product:hover {
+        border-color: rgba(139, 92, 246, 0.6);
+        background: rgba(139, 92, 246, 0.08);
+    }
 
-    .product-icon { font-size: 40px; flex-shrink: 0; }
+    .product-icon {
+        font-size: 40px;
+        flex-shrink: 0;
+    }
+
     .product-info { flex: 1; }
-    .product-name { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
-    .product-desc { font-size: 14px; opacity: 0.75; line-height: 1.5; }
-    .product-price { font-size: 18px; font-weight: 700; color: #2ecc71; margin: 10px 0; }
+
+    .product-name {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .product-desc {
+        font-size: 14px;
+        opacity: 0.75;
+        line-height: 1.5;
+    }
+
+    .product-price {
+        font-size: 18px;
+        font-weight: 700;
+        color: #2ecc71;
+        margin: 10px 0;
+    }
 
     .product-buy {
-        display: inline-block; padding: 9px 24px; font-size: 15px; font-weight: 600;
-        color: #fff; text-decoration: none; border: 2px solid rgba(46, 204, 113, 0.7);
-        border-radius: 8px; background: rgba(46, 204, 113, 0.2);
-        transition: all 0.2s ease; flex-shrink: 0;
+        display: inline-block;
+        padding: 9px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        text-decoration: none;
+        border: 2px solid rgba(46, 204, 113, 0.7);
+        border-radius: 8px;
+        background: rgba(46, 204, 113, 0.2);
+        transition: all 0.2s ease;
+        flex-shrink: 0;
     }
 
     .product-buy:hover {
@@ -219,54 +284,74 @@
         transform: translateY(-2px);
     }
 
-    .modal-note { margin-top: 20px; font-size: 13px; opacity: 0.55; text-align: center; }
+    .modal-note {
+        margin-top: 20px;
+        font-size: 13px;
+        opacity: 0.55;
+        text-align: center;
+    }
 
-    .modal.rules-modal { border-color: rgba(52, 152, 219, 0.5); box-shadow: 0 0 50px rgba(52, 152, 219, 0.30); }
+
+    /* ========== ПРАВИЛА ========== */
+    .modal.rules-modal {
+        border-color: rgba(52, 152, 219, 0.5);
+        box-shadow: 0 0 50px rgba(52, 152, 219, 0.30);
+    }
 
     .rule-item {
-        display: flex; gap: 14px; align-items: flex-start;
-        border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
-        padding: 16px 20px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.03);
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.03);
     }
 
     .rule-num {
-        flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
-        border: 2px solid rgba(52, 152, 219, 0.7); background: rgba(52, 152, 219, 0.2);
-        color: #fff; font-weight: 700; font-size: 14px;
-        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid rgba(52, 152, 219, 0.7);
+        background: rgba(52, 152, 219, 0.2);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .rule-text { font-size: 15px; line-height: 1.55; opacity: 0.9; padding-top: 3px; }
 
+    /* ========== КОНЕЦ ПРАВИЛ ========== */
+    /* ========== КОНЕЦ МАГАЗИНА ========== */
+
     @media (max-width: 900px) {
         .header { flex-direction: column; gap: 18px; padding: 25px 20px; }
-        .left-nav, .right-nav { position: static; flex-wrap: wrap; justify-content: center; }
-        .hero h1 { font-size: 80px; }
-        .hero p { margin-top: 30px; }
+        .left-nav, .right-nav { position: static; }
+        .hero h1 { font-size: 54px; }
+        .hero p { margin-top: 45px; }
         .btn-main { font-size: 22px; padding: 14px 38px; }
         .product { flex-direction: column; text-align: center; }
     }
-
-    @media (max-width: 480px) {
-        .hero h1 { font-size: 60px; }
-        .hero p { font-size: 16px; letter-spacing: 2px; }
-        .btn-side { font-size: 16px; padding: 9px 20px; }
-        .modal { padding: 22px; }
-        .modal-title { font-size: 20px; }
-    }
 </style>
+<base target="_blank">
 </head>
 <body>
 
 <header class="header">
-    <nav class="left-nav" aria-label="Разделы магазина и правил">
-        <button type="button" class="btn btn-side btn-buy" onclick="openShop()">Покупка</button>
-        <button type="button" class="btn btn-side btn-rules" onclick="openRules()">Правила</button>
+    <nav class="left-nav">
+        <!-- Кнопка «Покупка» теперь открывает магазин, а не перебрасывает -->
+        <button class="btn btn-side btn-buy" onclick="openShop()">Покупка</button>
+        <button class="btn btn-side btn-rules" onclick="openRules()">Правила</button>
     </nav>
-    <a href="#home" class="btn btn-main" aria-label="На главную">Главная</a>
-    <nav class="right-nav" aria-label="Социальные сети">
-        <a href="https://www.twitch.tv/volbest" target="_blank" rel="noopener noreferrer" class="btn btn-side btn-twitch">Стримы</a>
-        <a href="https://discord.gg/WHacktxjzh" target="_blank" rel="noopener noreferrer" class="btn btn-side btn-discord">Сервер</a>
+    <a href="#home" class="btn btn-main">Главная</a>
+    <nav class="right-nav">
+        <a href="https://www.twitch.tv/volbest" target="_blank" class="btn btn-side btn-twitch">Стримы</a>
+        <a href="https://discord.gg/WHacktxjzh" target="_blank" class="btn btn-side btn-discord">Сервер</a>
     </nav>
 </header>
 
@@ -279,14 +364,19 @@
 <footer class="footer">© 2019 VolBest. Все права защищены.</footer>
 
 <!-- ========== МАГАЗИН ========== -->
-<div class="modal-overlay" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopTitle" onclick="closeShopOnBackdrop(event)">
+<div class="modal-overlay" id="shopModal" onclick="closeShopOnBackdrop(event)">
     <div class="modal">
         <div class="modal-header">
-            <div class="modal-title" id="shopTitle">🛒 Магазин VolBest</div>
-            <button type="button" class="modal-close" onclick="closeShop()" aria-label="Закрыть магазин">✕</button>
+            <div class="modal-title">🛒 Магазин VolBest</div>
+            <button class="modal-close" onclick="closeShop()">✕</button>
         </div>
+
+        <!-- Чтобы добавить новый товар — скопируй блок .product и поменяй текст,
+             цену и ссылку в кнопке «Купить» -->
+
+        <!-- Товар 1: Шаблон Discord-бота -->
         <div class="product">
-            <div class="product-icon" aria-hidden="true">🤖</div>
+            <div class="product-icon">🤖</div>
             <div class="product-info">
                 <div class="product-name">Шаблон Discord-бота</div>
                 <div class="product-desc">
@@ -294,99 +384,95 @@
                     приветствие новых участников и легкая настройка.
                 </div>
                 <div class="product-price">499 ₽</div>
-                <a href="https://discord.gg/WHacktxjzh" target="_blank" rel="noopener noreferrer" class="product-buy">Купить</a>
+                <a href="https://discord.gg/WHacktxjzh" target="_blank" class="product-buy">Купить</a>
             </div>
         </div>
+
+        <!-- Сюда можно добавить новые товары -->
+
         <div class="modal-note">Для покупки напиши в Discord-сервер — кнопка ведёт туда.</div>
     </div>
 </div>
+<!-- ========== КОНЕЦ МАГАЗИНА ========== -->
+
 
 <!-- ========== ПРАВИЛА ========== -->
-<div class="modal-overlay" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" onclick="closeRulesOnBackdrop(event)">
+<div class="modal-overlay" id="rulesModal" onclick="closeRulesOnBackdrop(event)">
     <div class="modal rules-modal">
         <div class="modal-header">
-            <div class="modal-title" id="rulesTitle">📜 Правила</div>
-            <button type="button" class="modal-close" onclick="closeRules()" aria-label="Закрыть правила">✕</button>
+            <div class="modal-title">📜 Правила</div>
+            <button class="modal-close" onclick="closeRules()">✕</button>
         </div>
+
+        <!-- Чтобы добавить правило — скопируй блок .rule-item и поменяй номер и текст -->
+
         <div class="rule-item">
             <div class="rule-num">1</div>
             <div class="rule-text">Уважай других участников. Оскорбления, токсичность и троллинг запрещены.</div>
         </div>
+
         <div class="rule-item">
             <div class="rule-num">2</div>
             <div class="rule-text">Спам и флуд в любом виде — запрещены.</div>
         </div>
+
         <div class="rule-item">
             <div class="rule-num">3</div>
             <div class="rule-text">Реклама без разрешения администрации — запрещена.</div>
         </div>
+
         <div class="rule-item">
             <div class="rule-num">4</div>
             <div class="rule-text">За покупку товаров писать на сервер в Discord.</div>
         </div>
+
+        <!-- Сюда можно добавить новые правила -->
+
     </div>
 </div>
+<!-- ========== КОНЕЦ ПРАВИЛ ========== -->
 
 <script>
-    (function () {
-        'use strict';
-        var lastFocused = null;
+    // Открыть магазин
+    function openShop() {
+        document.getElementById('shopModal').classList.add('open');
+        document.body.style.overflow = 'hidden'; // запретить прокрутку фона
+    }
 
-        function openModal(id) {
-            document.querySelectorAll('.modal-overlay.open').forEach(function (el) {
-                if (el.id !== id) el.classList.remove('open');
-            });
-            var modal = document.getElementById(id);
-            if (!modal) return;
-            lastFocused = document.activeElement;
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-            var closeBtn = modal.querySelector('.modal-close');
-            if (closeBtn) closeBtn.focus();
-        }
+    // Закрыть магазин
+    function closeShop() {
+        document.getElementById('shopModal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
 
-        function closeModal(id) {
-            var modal = document.getElementById(id);
-            if (!modal) return;
-            modal.classList.remove('open');
-            if (!document.querySelector('.modal-overlay.open')) {
-                document.body.style.overflow = '';
-            }
-            if (lastFocused && typeof lastFocused.focus === 'function') {
-                lastFocused.focus();
-                lastFocused = null;
-            }
-        }
+    // Закрытие по клику на тёмный фон (не по самому окну)
+    function closeShopOnBackdrop(e) {
+        if (e.target === document.getElementById('shopModal')) closeShop();
+    }
 
-        window.openShop  = function () { openModal('shopModal'); };
-        window.closeShop = function () { closeModal('shopModal'); };
-        window.openRules = function () { openModal('rulesModal'); };
-        window.closeRules = function () { closeModal('rulesModal'); };
+    // Закрытие по клавише Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeShop();
+    });
+    // ===== Правила =====
+    function openRules() {
+        document.getElementById('rulesModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
 
-        window.closeShopOnBackdrop = function (e) {
-            if (e.target === document.getElementById('shopModal')) window.closeShop();
-        };
-        window.closeRulesOnBackdrop = function (e) {
-            if (e.target === document.getElementById('rulesModal')) window.closeRules();
-        };
+    function closeRules() {
+        document.getElementById('rulesModal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
 
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.modal-overlay.open').forEach(function (el) {
-                    el.classList.remove('open');
-                });
-                document.body.style.overflow = '';
-            }
-        });
+    function closeRulesOnBackdrop(e) {
+        if (e.target === document.getElementById('rulesModal')) closeRules();
+    }
 
-        document.querySelector('.btn-main').addEventListener('click', function (e) {
-            var home = document.getElementById('home');
-            if (home) {
-                e.preventDefault();
-                home.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    })();
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeRules();
+    });
+
 </script>
 
 </body>
