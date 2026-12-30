@@ -83,11 +83,30 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--stroke)}
 .rulebook summary span{color:var(--accent)}
 footer .row{row-gap:15px}
 @media(max-width:540px){.docnav button{font-size:13px;padding:8px}.rulebook h2{font-size:clamp(18px,5.25vw,24px);overflow-wrap:anywhere}footer .row{gap:14px}}
+#winterSwitch:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;top:18px;right:18px;padding:10px 15px;border-radius:24px;border:1px solid #d5e5ff55;background:#100e29d9;color:#eef6ff;font-size:14px;font-weight:600;box-shadow:0 3px 14px #070d2440;backdrop-filter:blur(10px)}
+#winterSwitch svg{color:#b4dfff;width:18px;height:18px}
+#winterSwitch:hover{border-color:white}
+#winterSwitch[aria-pressed=true]{background:#e2f2ff;color:#182043}
+#winterSwitch[aria-pressed=true] svg{color:#3546ab}
+#winterSwitch[aria-pressed=true]:after{content:"✓"}
+.hero.frost:before{filter:hue-rotate(-48deg) saturate(.72) brightness(1.13)!important}
+#winterScene{position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#497fd537,transparent 58%,#7396dc20)}
+#winterScene canvas{position:absolute;bottom:0;right:0;height:83%;width:auto;max-width:31%;object-fit:contain;object-position:bottom right}
+#winterScene i{position:absolute;top:-50%;width:100%;height:150%;left:0;animation:volSnow 16s linear infinite;background-repeat:repeat;mask-image:linear-gradient(90deg,#0004,#0006 38%,black 65%)}
+@keyframes volSnow{to{transform:translateY(180px)}}
+@media(prefers-reduced-motion:reduce){#winterScene i{animation:none}}
+@media(max-width:700px){
+ #winterSwitch:not([hidden]){top:12px;left:12px;right:auto;padding:9px 11px;font-size:12px;gap:5px}
+ #winterScene canvas{height:clamp(177px,54vw,295px);top:4px;bottom:auto;max-width:39%;mask-image:linear-gradient(black 88%,transparent)}
+ #winterScene i{mask-image:linear-gradient(black 24%,#0003 58%)}
+}
 </style><svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="chat" viewBox="0 0 24 24"><path d="M20 4a18 18 0 0 0-5-2l-.6 2h-5L9 2 4 4Q0 10 1.5 18l5 3 2-3q3.5 1 7 0l2 3 5-3Q24 10 20 4Z" fill="currentColor" stroke="none"/><g fill="#15151f" stroke="none"><ellipse cx="8" cy="12" rx="1.7" ry="2.2"/><ellipse cx="16" cy="12" rx="1.7" ry="2.2"/></g></symbol></svg>
 <header><nav class="wrap"><a class="brand" href="#home" aria-label="VolBest"><b>Vol<span>Best</span></b></a>
 <div class="links" id="links"><a class="active" href="#home">Главная</a><a href="#games">Игры</a><button data-open="leaders">Рейтинг</button><button data-open="shop">Магазин</button><button data-open="rules">Правила</button></div>
 <div class="end"><button class="btn" data-open="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>Мой кабинет</button></div><button id="toggle" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></nav></header>
-<main class="wrap"><section class="hero"><div><div class="label">Discord-сообщество</div><h1>Vol<span>Best</span></h1><p>Заглядывай в голосовой чат, знакомься с ребятами и смотри стримы вместе с нами.</p>
+<main class="wrap"><section class="hero"><div id="winterScene" aria-hidden="true" hidden></div>
+<button id="winterSwitch" type="button" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.6 10.6l4.1-1.1-1.1-4.1M17.4 18.6l-1.1-4.1 4.1-1.1M3.34 17L20.66 7M3.6 13.4l4.1 1.1-1.1 4.1M17.4 5.4l-1.1 4.1 4.1 1.1"/></svg>Новогодний фон</button>
+<div><div class="label">Discord-сообщество</div><h1>Vol<span>Best</span></h1><p>Заглядывай в голосовой чат, знакомься с ребятами и смотри стримы вместе с нами.</p>
 <div class="row"><a class="btn primary" href="https://discord.gg/WHacktxjzh"><svg viewBox="0 0 24 24"><use href="#chat"/></svg>Войти в Discord</a><a class="btn" href="https://www.twitch.tv/volbest"><svg viewBox="0 0 24 24" style="color:#8546ed"><path d="M4 3H21V15L16 20H11L7 23V20H3V6Z M10 8V13M16 8V13"/></svg>Стримы</a></div></div></section>
 <div class="sectionTitle"><h2>Сообщество</h2><div class="palette" role="group" aria-label="Цветовая тема"><button data-color="plum" style="--dot:#9855c5" aria-pressed="false">Слива</button><button data-color="wine" style="--dot:#b92c51" aria-pressed="false">Бордо</button><button data-color="sea" style="--dot:#326acb" aria-pressed="false">Индиго</button><button data-color="jade" style="--dot:#27997c" aria-pressed="false">Нефрит</button></div></div><div class="grid" id="community"><button class="tile" data-kind="" data-open="leaders"><span class="icon" style="--bg:#eee9ff;--ink:#7943df"><svg viewBox="0 0 24 24"><path d="M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V20M7 21H17"/></svg></span><b>Рейтинг участников</b><small>Узнай, кто набрал больше всего опыта на сервере.</small><svg><use href="#arrow"/></svg></button><button class="tile" data-kind="" data-open="rules"><span class="icon" style="--bg:#d9f9ee;--ink:#008967"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg></span><b>Правила VolBest</b><small>Общение, игры, покупки и помощь.</small><svg><use href="#arrow"/></svg></button><button class="tile" data-kind="" data-open="shop"><span class="icon" style="--bg:#ffeed8;--ink:#e26b0a"><svg viewBox="0 0 24 24"><path d="M4 7H20L21 21H3ZM8 10V6A4 4 0 1 1 16 6V10"/></svg></span><b>Магазин</b><small>Шаблон Discord-бота для твоего сообщества.</small><svg><use href="#arrow"/></svg></button></div></main><main class="wrap" hidden><section id="games"><div class="sectionTitle"><h2>Игры</h2><div class="filters" aria-label="Фильтр игр"><button aria-pressed="true" data-filter="all">Все игры</button><button aria-pressed="false" data-filter="solo">Одному</button><button aria-pressed="false" data-filter="team">С друзьями</button></div></div>
 <div class="grid">
@@ -146,4 +165,87 @@ function route(){
  if(modal.open)modal.close();scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);route();
+;(()=>{
+ const button=document.getElementById('winterSwitch'), scene=document.getElementById('winterScene');
+ const key='volbest-winter';
+ let enabled=false,timer;
+ try{enabled=localStorage.getItem(key)==='on'}catch{}
+ function decorate(){
+  const tree=document.createElement('canvas');
+  tree.width=720;tree.height=1020;
+  const c=tree.getContext('2d');
+  c.scale(3,3);c.translate(120,0);
+  let seed=248;
+  const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+  function dot(x,y,r,color){
+   c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+  }
+  function light(x,y,r,color){
+   const g=c.createRadialGradient(x,y,0,x,y,r);
+   g.addColorStop(0,color);g.addColorStop(1,'#ffb44700');dot(x,y,r,g);
+  }
+  c.save();c.scale(1,.17);dot(0,1985,124,'#cee5fc');dot(16,2022,120,'#91aad9');c.restore();
+  c.fillStyle='#372134';c.fillRect(-8,290,16,42);
+  // Overlapping boughs, with snow on the upper needles.
+  for(let tier=9;tier>=0;tier--){
+   const y=30+tier*23,w=19+tier*9.8;
+   for(let j=0;j<90;j++){
+    const u=rand()*2-1;
+    const x=u*w,h=(42+tier*4)*(1-.19*Math.abs(u))+rand()*9;
+    const colors=['#081830','#102843','#12364b','#1d5061','#36778a','#81b3c9','#e0f6ff'];
+    for(let k=0;k<55;k++){
+     const a=k/55,dx=x*Math.pow(a,1.42),dy=y+h*a;
+     const shade=Math.floor(rand()*3+2*(j/90));
+     c.strokeStyle=colors[j>80&&a>.38?5+Math.floor(rand()*2):shade];
+     c.lineWidth=.5+rand()*1.25;c.beginPath();c.moveTo(dx,dy);
+     c.lineTo(dx+rand()*15-7+u*5,dy+rand()*6);c.stroke();
+    }
+   }
+  }
+  for(let row=0;row<8;row++){
+   const w=12+row*11;
+   for(let j=-w;j<=w;j+=3.8){
+    const y=67+row*32+11*Math.cos(j/w*2+row*.8);
+    light(j,y,6,'#ffc4719c');dot(j,y,1.15,'#fff6b8');
+   }
+   for(let j=0;j<row+2;j++){
+    const x=(2*(j+rand()*.65)/(row+1.65)-1)*w,y=75+row*32+rand()*20;
+    dot(x,y,4,['#f4af57','#af4263','#9483ec','#8cdafa'][j%4]);dot(x-1,y-1,1.45,'#fff7dd');
+   }
+  }
+  light(0,26,33,'#ffbc31');c.beginPath();
+  for(let i=0;i<10;i++){
+   const a=i*Math.PI/5,r=i%2?7:17;c.lineTo(Math.sin(a)*r,26-Math.cos(a)*r);
+  }
+  c.fillStyle='#ffedac';c.fill();light(0,26,7,'white');scene.append(tree);
+  for(const size of [1,2]){
+   const tile=document.createElement('canvas');tile.width=360;tile.height=180;
+   const snow=tile.getContext('2d');snow.fillStyle='#effaff';
+   for(let i=0;i<54/size;i++){
+    snow.globalAlpha=.35+rand()*.6;snow.beginPath();
+    snow.arc(360*rand(),180*rand(),size*(.35+rand()*.85),0,Math.PI*2);snow.fill();
+   }
+   snow.font='16px serif';snow.fillText('❄',rand()*330,20+rand()*140);
+   const layer=document.createElement('i');layer.style.backgroundImage='url('+tile.toDataURL()+')';
+   layer.style.animationDuration=12/size+'s';scene.append(layer);
+  }
+ }
+ function update(){
+  const now=new Date(),m=now.getMonth(),winter=m===11||m<2;
+  const active=winter&&enabled;
+  button.hidden=!winter;button.setAttribute('aria-pressed',String(active));
+  scene.hidden=!active;scene.parentElement.classList.toggle('frost',active);
+  if(active&&!scene.firstChild)decorate();
+  clearTimeout(timer);
+  timer=setTimeout(update,Math.min(3600000,new Date(now.getFullYear(),m,now.getDate()+1)-now+50));
+ }
+ button.onclick=()=>{
+  enabled=!enabled;
+  try{localStorage.setItem(key,enabled?'on':'off')}catch{}
+  update();
+ };
+ window.addEventListener('pageshow',update);
+ document.addEventListener('visibilitychange',update);
+ update();
+})();
 </script></html>
