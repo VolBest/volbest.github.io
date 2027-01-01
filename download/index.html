@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VolBest City — скачать для Windows</title>
+<link rel="icon" href="vb.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100919;color:#faf6ff;font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main,header,footer{width:min(1180px,90%);margin:auto}header,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:92px}.brand{font-weight:800;letter-spacing:2px}.brand img{width:44px}
+a{color:#f2d9fb;text-underline-offset:5px}header a{text-decoration:none}a:hover{text-decoration:underline}
+section{position:relative;isolation:isolate;border-radius:26px;overflow:hidden;padding:clamp(28px,5vw,76px);background:#190e26;border:1px solid #48243f}
+section:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#130a20fa 0%,#180b21cc 32%,transparent 72%),url(city.webp) right center/cover no-repeat;z-index:-1}
+h1{font-size:clamp(48px,7vw,92px);letter-spacing:-.06em;line-height:1;margin:24px 0}
+h1 span{color:#ff91ba}p{max-width:415px;color:#e2d6e8;margin:0 0 25px}.tag{color:#ff9ebe;font-weight:bold;font-size:13px;letter-spacing:2px}
+.links{max-width:433px;justify-content:start;flex-wrap:wrap;gap:10px}
+button{color:white;border:1px solid #a87bac;border-radius:12px;background:#23152fe8;padding:14px 19px;font:inherit;font-weight:650;cursor:pointer}
+button:first-child{background:linear-gradient(110deg,#a5114d,#671e94);border-color:#d9569d}button:hover{filter:brightness(1.2)}button:disabled{opacity:.7;cursor:progress}
+small{display:block;color:#ecd5f4;font-weight:400;margin-top:3px}
+#status{font-size:14px;margin:17px 0 0;min-height:44px;max-width:405px;color:#f8e3ff}
+article{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:12px 3%}
+h2{font-size:22px;margin-bottom:12px}article p{max-width:100%;color:#cfc0db}
+footer{border-top:1px solid #422444;padding:22px 0 38px;font-size:14px;color:#b29bba;flex-wrap:wrap}
+@media(max-width:850px){section{padding:clamp(185px,51vw,390px) 6% 20px}section:before{background:linear-gradient(transparent 62%,#190e26),url(city.webp) right top/cover;bottom:auto;height:56vw;max-height:430px}article{display:block}button{flex:auto}header{font-size:14px;height:76px}.brand{letter-spacing:1px;gap:8px}.brand img{width:36px}}
+</style></head>
+<body><header><div class="brand"><img src="vb.png" alt="">VOLBEST</div><a href="https://volbest.ru/wallet/#profile">Мой кабинет ↗</a></header>
+<main><section><div class="tag">WINDOWS x64　 /　 0.4.2 BETA</div><h1>VolBest <span>City</span></h1>
+<p>Собери гараж, открой своё дело и выходи на ночной спринт с друзьями. Начни с тренировки без входа в аккаунт.</p>
+<div class="links"><button id="setup">Скачать для Windows<small>Установщик EXE · 37,5 МБ</small></button><button id="portable">Без установки<small>Архив ZIP · 37,2 МБ</small></button></div>
+<div role="status" id="status">Бета-версия без цифровой подписи. Для проверки файла доступны суммы SHA-256.</div>
+<noscript>Для загрузки на этой странице включи JavaScript.</noscript></section>
+<article><div><h2>Как начать</h2><p>Запусти установщик или распакуй весь ZIP и открой VolBestCity.exe. В Discord на сервере VolBest введи <b>/invite</b>. Вставь личный код в «Кабинете» в течение трёх минут. Никому его не передавай.</p></div>
+<div><h2>Что нового в 0.4.2</h2><p>Четыре палитры оформления, новая иконка VB и заставка с белым Skyline. В настройках можно выбрать частоту кадров, громкость и режим экрана. Вход можно запомнить на время сеанса JARVIS.</p></div></article></main>
+<footer><span>VolBest City　/　Windows x64</span><a href="windows/SHA256SUMS.txt">Проверить SHA-256</a></footer>
+<script>
+const files={
+setup:['VolBestCity-0.4.2-Setup.exe',37530388,'35c02735916aa8c33ac4c1b29103ec2d91778281f5e97b42d342665cbe9e6278'],
+portable:['VolBestCity-0.4.2-Windows.zip',37232860,'5737548bc011fd8337171b5caea7970fa0426e8e02be6b8201218b1571ff193a']};
+const note=document.querySelector('#status'),buttons=document.querySelectorAll('button');
+async function download(id){
+ const [name,size,hash]=files[id];
+ buttons.forEach(b=>b.disabled=true);
+ try{
+ const parts=[];let total=0;
+ for(let i=0;total<size;i++){
+ note.textContent='Загрузка '+Math.floor(100*total/size)+'%';
+ const url='windows/v0.4.2/'+id+'.'+String(i).padStart(2,'0');
+ const r=await fetch(url,{signal:AbortSignal.timeout(90000)});
+ if(!r.ok)throw Error();
+ const part=await r.arrayBuffer();
+ if(part.byteLength!==Math.min(size-total,3000000))throw Error();
+ parts.push(part);total+=part.byteLength;
+ }
+ note.textContent='Проверяем файл…';
+ const file=new Blob(parts,{type:'application/octet-stream'});
+ const sum=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+ if(Array.from(new Uint8Array(sum),n=>n.toString(16).padStart(2,'0')).join('')!==hash)throw Error();
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ note.textContent='SHA-256 совпадает. Проверь загрузки браузера.';
+ }catch{note.textContent='Не удалось загрузить или проверить файл. Обнови страницу и попробуй снова.'}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+buttons.forEach(b=>b.onclick=()=>download(b.id));
+</script></body></html>
