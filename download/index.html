@@ -23,19 +23,19 @@ footer{border-top:1px solid #422444;padding:22px 0 38px;font-size:14px;color:#b2
 @media(max-width:850px){section{padding:clamp(185px,51vw,390px) 6% 20px}section:before{background:linear-gradient(transparent 62%,#190e26),url(city.webp) right top/cover;bottom:auto;height:56vw;max-height:430px}article{display:block}button{flex:auto}header{font-size:14px;height:76px}.brand{letter-spacing:1px;gap:8px}.brand img{width:36px}}
 </style></head>
 <body><header><div class="brand"><img src="vb.png" alt="">VOLBEST</div><a href="https://volbest.ru/wallet/#profile">Мой кабинет ↗</a></header>
-<main><section><div class="tag">WINDOWS x64　 /　 0.4.4 BETA</div><h1>VolBest <span>City</span></h1>
+<main><section><div class="tag">WINDOWS x64　 /　 0.5.0 BETA</div><h1>VolBest <span>City</span></h1>
 <p>Собери гараж, открой своё дело и выходи на ночной спринт с друзьями. Начни с тренировки без входа в аккаунт.</p>
-<div class="links"><button id="setup">Скачать для Windows<small>Установщик EXE · 37,6 МБ</small></button><button id="portable">Без установки<small>Архив ZIP · 37,2 МБ</small></button></div>
+<div class="links"><button id="setup">Скачать для Windows<small>Установщик EXE · 39,0 МБ</small></button><button id="portable">Без установки<small>Архив ZIP · 38,7 МБ</small></button></div>
 <div role="status" id="status">Бета-версия без цифровой подписи. Для проверки файла доступны суммы SHA-256.</div>
 <noscript>Для загрузки на этой странице включи JavaScript.</noscript></section>
 <article><div><h2>Как начать</h2><p>Запусти установщик или распакуй весь ZIP и открой VolBestCity.exe. В Discord на сервере VolBest введи <b>/invite</b>. Вставь личный код в «Кабинете» в течение трёх минут. Никому его не передавай.</p></div>
-<div><h2>Что нового в 0.4.4</h2><p>Установщик ждёт до 20 секунд, пока игра освободит файлы. Если появится предупреждение, закрой VolBest City и нажми «Повтор». В свойствах приложения теперь указаны версия и авторские права.</p></div></article></main>
-<div style="width:min(1180px,90%);margin:24px auto;color:#eadcf4;overflow-wrap:anywhere"><h2>Проверка загрузки · SHA-256</h2><p>В PowerShell выполните <code>Get-FileHash -Algorithm SHA256 "путь к файлу"</code> и сравните результат с суммой для своего файла.</p><p>VolBestCity-0.4.4-Setup.exe<br><code>4257405c10ef02d35fb4419b4385df5c95d9e650dcd0285251ede6c027627307</code></p><p>VolBestCity-0.4.4-Windows.zip<br><code>eec9009436419b9aca1041e6fda40cb622ba47f85a0ae3be6181b94238f722f8</code></p><small>Совпадение подтверждает целостность файла. Версия 0.4.4 без цифровой подписи.</small></div>
+<div><h2>Что нового в 0.5.0</h2><p>В разделе «Игры» собраны холдем, аркады и дуэли с друзьями. Настрой машину в гараже и выйди на старт. В новых дуэлях ставка каждого — от 1 000 до 50 000 игровых монет. Для следующих обновлений клиент проверяет GitHub Pages.</p></div></article></main>
+<div style="width:min(1180px,90%);margin:24px auto;color:#eadcf4;overflow-wrap:anywhere"><h2>Проверка загрузки · SHA-256</h2><p>В PowerShell выполните <code>Get-FileHash -Algorithm SHA256 "путь к файлу"</code> и сравните результат с суммой для своего файла.</p><p>VolBestCity-0.5.0-Setup.exe<br><code>2325ec56106f4ab69c00ca7fca3823061858dadd8bc98ea8ea6893bbf336115a</code></p><p>VolBestCity-0.5.0-Windows.zip<br><code>7edbf00cc96a7ddad5a5ecceb48c4334370231a1ea56e7526190541bff440e79</code></p><small>Совпадение подтверждает целостность файла. Версия 0.5.0 без цифровой подписи.</small></div>
 <footer><span>VolBest City　/　Windows x64</span><a href="windows/SHA256SUMS.txt">Проверить SHA-256</a></footer>
 <script>
 const files={
-setup:['VolBestCity-0.4.4-Setup.exe',37552588,'4257405c10ef02d35fb4419b4385df5c95d9e650dcd0285251ede6c027627307'],
-portable:['VolBestCity-0.4.4-Windows.zip',37243238,'eec9009436419b9aca1041e6fda40cb622ba47f85a0ae3be6181b94238f722f8']};
+setup:['VolBestCity-0.5.0-Setup.exe',38971222,'2325ec56106f4ab69c00ca7fca3823061858dadd8bc98ea8ea6893bbf336115a'],
+portable:['VolBestCity-0.5.0-Windows.zip',38668356,'7edbf00cc96a7ddad5a5ecceb48c4334370231a1ea56e7526190541bff440e79']};
 const note=document.querySelector('#status'),buttons=document.querySelectorAll('button');
 async function download(id){
  const [name,size,hash]=files[id];
@@ -44,7 +44,7 @@ async function download(id){
  const parts=[];let total=0;
  for(let i=0;total<size;i++){
  note.textContent='Загрузка '+Math.floor(100*total/size)+'%';
- const url='windows/v0.4.4/'+id+'.'+String(i).padStart(2,'0');
+ const url='windows/v0.5.0/'+id+'.'+String(i).padStart(2,'0');
  const r=await fetch(url,{signal:AbortSignal.timeout(90000)});
  if(!r.ok)throw Error();
  const part=await r.arrayBuffer();

@@ -1,2 +1,2 @@
-4257405c10ef02d35fb4419b4385df5c95d9e650dcd0285251ede6c027627307  VolBestCity-0.4.4-Setup.exe
-eec9009436419b9aca1041e6fda40cb622ba47f85a0ae3be6181b94238f722f8  VolBestCity-0.4.4-Windows.zip
+2325ec56106f4ab69c00ca7fca3823061858dadd8bc98ea8ea6893bbf336115a  VolBestCity-0.5.0-Setup.exe
+7edbf00cc96a7ddad5a5ecceb48c4334370231a1ea56e7526190541bff440e79  VolBestCity-0.5.0-Windows.zip
