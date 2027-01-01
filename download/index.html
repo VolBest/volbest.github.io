@@ -23,18 +23,18 @@ footer{border-top:1px solid #422444;padding:22px 0 38px;font-size:14px;color:#b2
 @media(max-width:850px){section{padding:clamp(185px,51vw,390px) 6% 20px}section:before{background:linear-gradient(transparent 62%,#190e26),url(city.webp) right top/cover;bottom:auto;height:56vw;max-height:430px}article{display:block}button{flex:auto}header{font-size:14px;height:76px}.brand{letter-spacing:1px;gap:8px}.brand img{width:36px}}
 </style></head>
 <body><header><div class="brand"><img src="vb.png" alt="">VOLBEST</div><a href="https://volbest.ru/wallet/#profile">Мой кабинет ↗</a></header>
-<main><section><div class="tag">WINDOWS x64　 /　 0.4.2 BETA</div><h1>VolBest <span>City</span></h1>
+<main><section><div class="tag">WINDOWS x64　 /　 0.4.3 BETA</div><h1>VolBest <span>City</span></h1>
 <p>Собери гараж, открой своё дело и выходи на ночной спринт с друзьями. Начни с тренировки без входа в аккаунт.</p>
 <div class="links"><button id="setup">Скачать для Windows<small>Установщик EXE · 37,5 МБ</small></button><button id="portable">Без установки<small>Архив ZIP · 37,2 МБ</small></button></div>
 <div role="status" id="status">Бета-версия без цифровой подписи. Для проверки файла доступны суммы SHA-256.</div>
 <noscript>Для загрузки на этой странице включи JavaScript.</noscript></section>
 <article><div><h2>Как начать</h2><p>Запусти установщик или распакуй весь ZIP и открой VolBestCity.exe. В Discord на сервере VolBest введи <b>/invite</b>. Вставь личный код в «Кабинете» в течение трёх минут. Никому его не передавай.</p></div>
-<div><h2>Что нового в 0.4.2</h2><p>Четыре палитры оформления, новая иконка VB и заставка с белым Skyline. В настройках можно выбрать частоту кадров, громкость и режим экрана. Вход можно запомнить на время сеанса JARVIS.</p></div></article></main>
+<div><h2>Что нового в 0.4.3</h2><p>Кнопка «Открыть Discord» ведёт на сервер VolBest. Если Discord не установлен, нажми «Discord в браузере» и получи код через /invite. В холдеме появился зелёный стол с общими картами и подсветкой хода.</p></div></article></main>
 <footer><span>VolBest City　/　Windows x64</span><a href="windows/SHA256SUMS.txt">Проверить SHA-256</a></footer>
 <script>
 const files={
-setup:['VolBestCity-0.4.2-Setup.exe',37530388,'35c02735916aa8c33ac4c1b29103ec2d91778281f5e97b42d342665cbe9e6278'],
-portable:['VolBestCity-0.4.2-Windows.zip',37232860,'5737548bc011fd8337171b5caea7970fa0426e8e02be6b8201218b1571ff193a']};
+setup:['VolBestCity-0.4.3-Setup.exe',37532368,'181c9bd3d85040a19b717f70ca4f61b92342fc25ecbfde1030f2a07db648c042'],
+portable:['VolBestCity-0.4.3-Windows.zip',37234868,'3686db89f1895511d5a925e7f4b33d68d89d299d965b7a6fa07bc532457e9e42']};
 const note=document.querySelector('#status'),buttons=document.querySelectorAll('button');
 async function download(id){
  const [name,size,hash]=files[id];
@@ -43,7 +43,7 @@ async function download(id){
  const parts=[];let total=0;
  for(let i=0;total<size;i++){
  note.textContent='Загрузка '+Math.floor(100*total/size)+'%';
- const url='windows/v0.4.2/'+id+'.'+String(i).padStart(2,'0');
+ const url='windows/v0.4.3/'+id+'.'+String(i).padStart(2,'0');
  const r=await fetch(url,{signal:AbortSignal.timeout(90000)});
  if(!r.ok)throw Error();
  const part=await r.arrayBuffer();
